@@ -38,7 +38,7 @@ jobs:
         run: npm run build
 
       - name: Test
-        run: node --test "test/*.test.js"
+        run: node --test test/*.test.js
 
   docker:
     name: Docker build & publish
