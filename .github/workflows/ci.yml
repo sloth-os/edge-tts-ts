@@ -75,6 +75,7 @@ jobs:
             type=raw,value=latest,enable={{is_default_branch}}
 
       - name: Build (and push on main/tags)
+        id: build
         uses: docker/build-push-action@v6
         with:
           context: .
@@ -87,9 +88,14 @@ jobs:
 
       - name: Smoke test image
         if: github.event_name != 'pull_request'
+        env:
+          IMAGE: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
         run: |
-          docker pull ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:sha-${{ github.sha }}
-          docker run -d --name smoke -p 8000:8000 ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}:sha-${{ github.sha }}
+          # Pull the exact image this run pushed (first tag from metadata).
+          TAG="$(echo "${{ steps.meta.outputs.tags }}" | head -n1)"
+          echo "Smoke-testing ${TAG}"
+          docker pull "${TAG}"
+          docker run -d --name smoke -p 8000:8000 "${TAG}"
           for i in $(seq 1 30); do
             if curl -sf http://127.0.0.1:8000/health > /dev/null; then
               echo "Container healthy"; docker rm -f smoke; exit 0
