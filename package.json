@@ -1,0 +1,44 @@
+{
+  "name": "edge-tts-api",
+  "version": "1.0.0",
+  "description": "Pure TypeScript port of edge-tts / edge-tts-api: Microsoft Edge online TTS client library plus an Azure Speech-compatible TTS server.",
+  "type": "module",
+  "license": "GPL-3.0",
+  "engines": {
+    "node": ">=20.15"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./server": {
+      "types": "./dist/server/index.d.ts",
+      "default": "./dist/server/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "bin": {
+    "edge-tts-server": "./dist/server/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "npm run build && node --test test/",
+    "test:live": "npm run build && node --test test/live/",
+    "example": "npm run build && node examples/basic.js"
+  },
+  "dependencies": {
+    "@breezystack/lamejs": "^1.2.7",
+    "mpg123-decoder": "^1.0.3",
+    "ws": "^8.23.2"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "@types/ws": "^8.5.0",
+    "typescript": "^5.6.0"
+  }
+}
