@@ -1,0 +1,8 @@
+node_modules
+dist
+output
+.git
+.github
+*.log
+test
+examples
